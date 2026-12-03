@@ -56,7 +56,7 @@ def build(rows, today):
 
 def send(path, count):
     msg = EmailMessage()
-    msg["Subject"] = f"Quantity Search Export {path.stem[4:]}"
+    msg["Subject"] = f"Quantity Search Export"
     msg["From"] = os.environ["SMTP_USER"]
     msg["To"] = os.environ["MAIL_TO"]
     msg.set_content(f"{count} items.")
