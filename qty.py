@@ -39,10 +39,10 @@ def fetch():
 def build(rows, today):
     by_code = {}
     for x in rows:
-        by_code.setdefault(str(x["stockcode"]).strip(), []).append(x)
+        by_code.setdefault("".join(str(x["stockcode"]).split()).upper(), []).append(x)
     out = []
     for code, mine in sorted(by_code.items()):
-        avail = {x["whsecode"]: x["whseqtyavailable"] for x in mine}
+        avail = {x["whsecode"]: (0 if x["whseqtyavailable"] >= 99999999 else x["whseqtyavailable"]) for x in mine}
         r = {"ItemNo": code}
         for wc, name in BRANCHES.items():
             r[f"Avail_{name}"] = avail.get(wc, "")
@@ -56,7 +56,7 @@ def build(rows, today):
 
 def send(path, count):
     msg = EmailMessage()
-    msg["Subject"] = f"Quantity Search Export"
+    msg["Subject"] = "Quantity Search Export"
     msg["From"] = os.environ["SMTP_USER"]
     msg["To"] = os.environ["MAIL_TO"]
     msg.set_content(f"{count} items.")
