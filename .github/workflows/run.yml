@@ -1,8 +1,6 @@
 name: Quantity search
 
 on:
-  schedule:
-    - cron: "25 3 * * *"
   workflow_dispatch:
 
 jobs:
